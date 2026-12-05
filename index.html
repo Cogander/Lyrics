@@ -252,6 +252,12 @@
     </div>
     <div id="hint"></div>
     <script>
+      // MUSIK BACKGROUND
+const music = new Audio("./negoro.mp3");
+
+music.loop = true;
+music.volume = 0.8;
+music.preload = "auto";
       // ====== GANTI TEKS & WAKTU DI SINI ======
       let LINES = [
         'me.keep("isih tak kangenni")',
@@ -325,6 +331,13 @@
       let run = 0;
 
       function play() {
+    music.currentTime = 0;
+
+    music.play().catch(error => {
+        console.log("Musik gagal diputar:", error);
+    });
+
+    const id = ++run;
         const id = ++run;
         const starts = getStarts();
         const els = [];
